@@ -1,0 +1,70 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h2>Admin Panel</h2>
+  </div>
+  <nav class="sidebar-nav">
+    <ul>
+      <li>
+        <a routerLink="/admin/dashboard" routerLinkActive="active">
+          <i class="icon-dashboard"></i> Dashboard
+        </a>
+      </li>
+      <li>
+        <a routerLink="/produits" routerLinkActive="active">
+          <i class="icon-products"></i> Produits
+        </a>
+      </li>
+      <li>
+        <a routerLink="/categories" routerLinkActive="active">
+          <i class="icon-categories"></i> Catégories
+        </a>
+      </li>
+      <li>
+        <a routerLink="/boutiques" routerLinkActive="active">
+          <i class="icon-boutiques"></i> Boutiques
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/promotions" routerLinkActive="active">
+          <i class="icon-promotions"></i> Promotions
+        </a>
+      </li>
+      <li>
+        <a routerLink="/achats" routerLinkActive="active">
+          <i class="icon-achats"></i> Achats
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/utilisateurs" routerLinkActive="active">
+          <i class="icon-users"></i> Utilisateurs
+        </a>
+      </li>
+      <li>
+        <a routerLink="/messagerie" routerLinkActive="active">
+          <i class="icon-messages"></i> Messagerie
+          @if (unreadMessages > 0) {
+            <span class="badge">{{ unreadMessages }}</span>
+          }
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/signalements" routerLinkActive="active">
+          <i class="icon-users"></i> Signalements
+          @if (unreadSignalements > 0) {
+            <span class="badge">{{ unreadSignalements }}</span>
+          }
+        </a>
+      </li>
+      <li>
+        <a routerLink="/profile" routerLinkActive="active">
+          <i class="icon-users"></i> Profile
+        </a>
+      </li>
+      
+      <!-- Add more admin specific links here -->
+    </ul>
+  </nav>
+  <div class="sidebar-footer">
+    <button (click)="logout()" class="btn-logout-sidebar">Logout</button>
+  </div>
+</aside>

@@ -1,0 +1,702 @@
+/* ============================================
+   ACHAT LIST - ELEGANT MINIMALISTE
+   ============================================ */
+
+.achat-list-elegant {
+  background: #ffffff;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #222;
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+
+.achat-header-elegant {
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #f0f0f0 100%);
+  padding: 60px 20px;
+  border-bottom: 1px solid #e8e8e8;
+  position: relative;
+  overflow: hidden;
+}
+
+.achat-header-elegant::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -15%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(100, 200, 150, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatBg 15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes floatBg {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.achat-header-elegant h1 {
+  font-size: 48px;
+  font-weight: 400;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+  color: #222;
+}
+
+.achat-header-elegant p {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* ============================================
+   FILTERS SECTION
+   ============================================ */
+
+.achat-filters-section {
+  background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+  padding: 40px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.section {
+  background: white;
+}
+
+.section-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.achat-filters-wrapper {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-select-achat {
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 13px;
+  color: #222;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  min-width: 200px;
+}
+
+.filter-select-achat:hover,
+.filter-select-achat:focus {
+  border-color: #222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.btn-reset-achat {
+  padding: 12px 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.btn-reset-achat:hover {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+  color: #ef4444;
+}
+
+.filter-stats-achat {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  padding: 12px 0;
+  border-top: 1px solid #e8e8e8;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state-achat {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.empty-state-achat h3 {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.empty-state-achat p {
+  font-size: 14px;
+  color: #999;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   ACHATS LIST SECTION
+   ============================================ */
+
+.achat-list-section {
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #f0f0f0 100%);
+}
+
+.achats-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ============================================
+   ACHAT CARD
+   ============================================ */
+
+.achat-card-elegant {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.achat-card-elegant:hover {
+  border-color: #999;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.achat-card-header {
+  padding: 20px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.achat-header-info {
+  display: flex;
+  gap: 30px;
+  flex: 1;
+  min-width: 300px;
+}
+
+.achat-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.achat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #999;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.achat-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+.achat-status-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.status-en_attente {
+  background: rgba(249, 115, 22, 0.1);
+  color: #f97316;
+}
+
+.status-confirmee {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.status-en_livraison {
+  background: rgba(168, 85, 247, 0.1);
+  color: #a855f7;
+}
+
+.status-delivree {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+.status-annulee {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+/* ============================================
+   ITEMS TABLE
+   ============================================ */
+
+.achat-items-section {
+  overflow-x: auto;
+}
+
+.achat-items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.achat-items-table th {
+  padding: 14px 20px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #e8e8e8;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.achat-items-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.achat-item-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid #e8e8e8;
+}
+
+.achat-item-name {
+  font-weight: 600;
+  color: #222;
+}
+
+/* ============================================
+   ACHAT CARD FOOTER
+   ============================================ */
+
+.achat-card-footer {
+  padding: 20px;
+  background: #f9f9f9;
+  border-top: 1px solid #e8e8e8;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.achat-actions-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-achat-action {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.btn-achat-action:hover {
+  opacity: 0.9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-achat-delete {
+  padding: 10px 16px;
+  background: white;
+  border: 1px solid #e8e8e8;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.btn-achat-delete:hover {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+  color: #ef4444;
+}
+
+.achat-totals-group {
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: white;
+  padding: 12px;
+  border-radius: 2px;
+  border: 1px solid #e8e8e8;
+}
+
+.achat-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+}
+
+.achat-total-row span:last-child {
+  font-weight: 600;
+  color: #222;
+}
+
+.achat-grand-total {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e8e8e8;
+  font-size: 15px;
+  color: #22c55e;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer-elegant {
+  background: #f9f9f9;
+  border-top: 1px solid #e8e8e8;
+  padding: 60px 20px 30px;
+}
+
+.footer-content-elegant {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-column h4 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.footer-column p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column a {
+  color: #666;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #222;
+}
+
+.footer-bottom-elegant {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #e8e8e8;
+  color: #999;
+  font-size: 12px;
+}
+
+.footer-bottom-elegant p {
+  margin: 5px 0;
+}
+
+.footer-bottom-elegant strong {
+  color: #222;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .achat-header-elegant h1 {
+    font-size: 36px;
+  }
+
+  .achat-card-header {
+    flex-direction: column;
+  }
+
+  .achat-header-info {
+    gap: 20px;
+  }
+
+  .achat-card-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .achat-actions-group {
+    width: 100%;
+  }
+
+  .btn-achat-action {
+    flex: 1;
+  }
+
+  .achat-totals-group {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .achat-header-elegant {
+    padding: 40px 16px;
+  }
+
+  .achat-header-elegant h1 {
+    font-size: 28px;
+  }
+
+  .achat-header-elegant p {
+    font-size: 14px;
+  }
+
+  .achat-filters-wrapper {
+    flex-direction: column;
+  }
+
+  .filter-select-achat {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .btn-reset-achat {
+    width: 100%;
+  }
+
+  .achat-list-section {
+    padding: 30px 16px;
+  }
+
+  .achat-card-header {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .achat-header-info {
+    gap: 20px;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .achat-info-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .achat-label {
+    order: -1;
+    min-width: 60px;
+  }
+
+  .achat-items-table {
+    font-size: 12px;
+  }
+
+  .achat-items-table th,
+  .achat-items-table td {
+    padding: 10px 12px;
+  }
+
+  .achat-item-thumb {
+    width: 50px;
+    height: 50px;
+  }
+
+  .achat-card-footer {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .achat-actions-group {
+    width: 100%;
+  }
+
+  .btn-achat-action,
+  .btn-achat-delete {
+    flex: 1;
+    min-width: 70px;
+  }
+
+  .achat-totals-group {
+    width: 100%;
+  }
+
+  .footer-content-elegant {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .achat-header-elegant {
+    padding: 30px 12px;
+  }
+
+  .achat-header-elegant h1 {
+    font-size: 24px;
+  }
+
+  .achat-header-elegant p {
+    font-size: 13px;
+  }
+
+  .filter-select-achat {
+    font-size: 12px;
+  }
+
+  .achat-list-section {
+    padding: 20px 12px;
+  }
+
+  .achat-card-header {
+    padding: 12px;
+  }
+
+  .achat-label {
+    font-size: 10px;
+    min-width: 50px;
+  }
+
+  .achat-value {
+    font-size: 12px;
+  }
+
+  .achat-status-badge {
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+
+  .achat-items-table th {
+    font-size: 10px;
+    padding: 8px;
+  }
+
+  .achat-items-table td {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .achat-item-thumb {
+    width: 45px;
+    height: 45px;
+  }
+
+  .achat-card-footer {
+    padding: 12px;
+  }
+
+  .btn-achat-action,
+  .btn-achat-delete {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+
+  .achat-total-row {
+    font-size: 12px;
+  }
+
+  .achat-grand-total {
+    font-size: 13px;
+  }
+
+  .footer-content-elegant {
+    gap: 24px;
+  }
+
+  .footer-column h4 {
+    font-size: 12px;
+  }
+
+  .footer-column p,
+  .footer-column a {
+    font-size: 12px;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .achat-card-elegant,
+  .btn-achat-action,
+  .btn-achat-delete {
+    transition: none;
+  }
+
+  .achat-header-elegant::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,775 @@
+/* ============================================
+   BOUTIQUES LIST - INTERFACE ÉLÉGANTE
+   ============================================ */
+
+.buyer-boutiques-elegant {
+  background: #ffffff;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #222;
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+
+.boutiques-header-elegant {
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #f0f0f0 100%);
+  padding: 60px 20px;
+  border-bottom: 1px solid #e8e8e8;
+  position: relative;
+  overflow: hidden;
+}
+
+.boutiques-header-elegant::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -15%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(100, 200, 150, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatBgHeader 15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.boutiques-header-elegant::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(100, 150, 200, 0.07) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatBgHeader 20s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+@keyframes floatBgHeader {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-30px) translateX(20px);
+  }
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.boutiques-header-elegant h1 {
+  font-size: 48px;
+  font-weight: 400;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+  color: #222;
+}
+
+.boutiques-header-elegant p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+.btn-boutiques-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-boutiques-primary:hover {
+  background: #000;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+/* ============================================
+   FILTERS SECTION
+   ============================================ */
+
+.boutiques-filters-section {
+  background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+  padding: 40px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.section-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.boutiques-search-container {
+  margin-bottom: 30px;
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon-boutiques {
+  position: absolute;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  color: #999;
+  pointer-events: none;
+}
+
+.search-input-boutiques {
+  width: 100%;
+  padding: 14px 20px 14px 50px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  color: #222;
+}
+
+.search-input-boutiques::placeholder {
+  color: #999;
+}
+
+.search-input-boutiques:focus {
+  border-color: #222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.btn-clear-search {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 8px;
+}
+
+.btn-clear-search:hover {
+  color: #222;
+}
+
+/* ============================================
+   FILTERS WRAPPER
+   ============================================ */
+
+.boutiques-filters-wrapper {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-select-boutiques {
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #222;
+  outline: none;
+  min-width: 180px;
+}
+
+.filter-select-boutiques:hover,
+.filter-select-boutiques:focus {
+  border-color: #222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.filter-select-boutiques option {
+  background: white;
+  color: #222;
+}
+
+.btn-reset-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.btn-reset-filters:hover {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+  color: #ef4444;
+}
+
+.btn-reset-filters svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================
+   RESULTS INDICATOR
+   ============================================ */
+
+.results-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e8e8e8;
+  font-size: 13px;
+}
+
+.result-count {
+  color: #666;
+  font-weight: 500;
+}
+
+.active-filter-badge {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state-boutiques {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.empty-state-boutiques h3 {
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.empty-state-boutiques p {
+  font-size: 14px;
+  color: #999;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   BOUTIQUES GRID
+   ============================================ */
+
+.boutiques-grid-section {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #f0f0f0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.boutiques-grid-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(100, 149, 237, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.boutiques-grid-section::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(70, 130, 180, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.boutiques-cards-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* ============================================
+   BOUTIQUE CARD MODERN
+   ============================================ */
+
+.boutique-card-modern {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.boutique-card-modern:hover {
+  border-color: #999;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-6px);
+}
+
+.boutique-card-header {
+  padding: 16px;
+  background: linear-gradient(135deg, #f9f9f9 0%, #f5f5f5 100%);
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.boutique-badge-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-active {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+.badge-pending {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.boutique-card-content {
+  padding: 30px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.boutique-icon-large {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border: 2px solid #e8e8e8;
+  overflow: hidden;
+}
+
+.boutique-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.boutique-placeholder {
+  font-size: 48px;
+}
+
+.boutique-name {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  text-align: center;
+  color: #222;
+}
+
+.boutique-category {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.boutique-description {
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.boutique-owner-info {
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.boutique-owner-info strong {
+  color: #222;
+}
+
+.boutique-card-footer {
+  padding: 16px 20px;
+  background: #f9f9f9;
+  border-top: 1px solid #e8e8e8;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ============================================
+   BOUTIQUE ACTION BUTTONS
+   ============================================ */
+
+.btn-boutique-view,
+.btn-boutique-edit,
+.btn-boutique-validate,
+.btn-boutique-delete,
+.btn-boutique-follow,
+.btn-boutique-following {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-boutique-view {
+  background: #222;
+  color: white;
+  flex: 1;
+  min-width: 80px;
+}
+
+.btn-boutique-view:hover {
+  background: #000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-boutique-edit {
+  background: white;
+  color: #222;
+  border: 1px solid #ddd;
+}
+
+.btn-boutique-edit:hover {
+  border-color: #222;
+  background: #f5f5f5;
+}
+
+.btn-boutique-validate {
+  background: white;
+  color: #222;
+  border: 1px solid #ddd;
+}
+
+.btn-boutique-validate:hover {
+  border-color: #4f46e5;
+  color: #4f46e5;
+  background: rgba(79, 70, 229, 0.05);
+}
+
+.btn-boutique-delete {
+  background: white;
+  color: #222;
+  border: 1px solid #ddd;
+}
+
+.btn-boutique-delete:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.btn-boutique-follow {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  flex: 1;
+  min-width: 80px;
+}
+
+.btn-boutique-follow:hover {
+  background: #4338ca;
+}
+
+.btn-boutique-following {
+  background: #22c55e;
+  color: white;
+  border: none;
+  flex: 1;
+  min-width: 80px;
+}
+
+.btn-boutique-following:hover {
+  background: #16a34a;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer-elegant {
+  background: #f9f9f9;
+  border-top: 1px solid #e8e8e8;
+  padding: 60px 20px 30px;
+}
+
+.footer-content-elegant {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-column h4 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.footer-column p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column a {
+  color: #666;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #222;
+}
+
+.footer-bottom-elegant {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #e8e8e8;
+  color: #999;
+  font-size: 12px;
+}
+
+.footer-bottom-elegant p {
+  margin: 5px 0;
+}
+
+.footer-bottom-elegant strong {
+  color: #222;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+
+.pagination-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 40px 20px;
+}
+
+.pagination-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  color: #222;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  border-color: #222;
+  background: #f5f5f5;
+}
+
+.pagination-btn.active {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pagination-arrow {
+  font-size: 16px;
+}
+
+.pagination-info {
+  font-size: 12px;
+  color: #999;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .boutiques-header-elegant h1 {
+    font-size: 32px;
+  }
+
+  .boutiques-filters-wrapper {
+    flex-direction: column;
+  }
+
+  .filter-select-boutiques {
+    width: 100%;
+  }
+
+  .btn-reset-filters {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .boutiques-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .footer-content-elegant {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .boutiques-grid-section::before,
+  .boutiques-grid-section::after,
+  .boutiques-header-elegant::before,
+  .boutiques-header-elegant::after {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .boutiques-header-elegant {
+    padding: 40px 20px;
+  }
+
+  .boutiques-header-elegant h1 {
+    font-size: 24px;
+  }
+
+  .boutiques-header-elegant p {
+    font-size: 14px;
+  }
+
+  .search-input-boutiques {
+    font-size: 13px;
+  }
+
+  .boutiques-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .boutique-card-footer {
+    flex-direction: column;
+  }
+
+  .btn-boutique-view,
+  .btn-boutique-follow,
+  .btn-boutique-following {
+    width: 100%;
+  }
+
+  .filter-select-boutiques {
+    font-size: 12px;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .boutique-card-modern,
+  .btn-boutique-view,
+  .btn-boutique-edit,
+  .btn-boutique-delete,
+  .btn-boutique-follow,
+  .btn-boutique-following {
+    transition: none;
+  }
+
+  .boutiques-header-elegant::before,
+  .boutiques-header-elegant::after {
+    animation: none;
+  }
+}

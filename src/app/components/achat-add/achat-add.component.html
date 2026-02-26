@@ -1,0 +1,95 @@
+<div class="achat-container">
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Chargement du produit...</p>
+  </div>
+
+  <div *ngIf="!isLoading && produit" class="purchase-layout">
+    <!-- Col GAUCHE : Détails du Produit -->
+    <div class="product-section">
+      <a routerLink="/produits" class="back-link">
+        Retour aux produits
+      </a>
+
+      <div class="glass-card product-hero">
+        <div class="product-image-container">
+          <img [src]="'http://localhost:5000/' + produit.image_Url || '/img/placeholder-produit.png'" [alt]="nom_prod"
+            class="product-image">
+          <div *ngIf="promotionActive" class="promo-tag">
+            <span *ngIf="promotionActive.type_prom === 'POURCENTAGE'">-{{ promotionActive.montant }}%</span>
+            <span *ngIf="promotionActive.type_prom === 'MONTANT'">-{{ promotionActive.montant }} Ar</span>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <span class="category-tag">{{ produit.type_produit }}</span>
+          <h1 class="product-title">{{ nom_prod }}</h1>
+
+          <div class="product-price-section">
+            <span class="current-price">{{ (promotionActive ? (total_achat - reduction) / quantity : prix_unitaire) |
+              number:'1.0-0' }} Ar</span>
+            <span *ngIf="promotionActive" class="original-price">{{ prix_unitaire | number:'1.0-0' }} Ar</span>
+          </div>
+
+          <p class="product-description">
+            {{ produit.descriptions || 'Aucune description disponible pour ce produit.' }}
+          </p>
+
+          <div class="store-badge">
+            <img src="/img/svg/icon-store.svg" alt="Boutique">
+            Vendu par {{ produit.store_id?.name || 'Boutique Inconnue' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Col DROITE : Configuration de l'achat -->
+    <div class="sidebar-section">
+      <div class="glass-card purchase-card">
+        <h2>Détails du produit</h2>
+
+        <div *ngIf="produit.livraison.disponibilite" class="form-group">
+          <label>Option de livraison</label>
+          <div class="delivery-option" [class.active]="avec_livraison"
+            (click)="avec_livraison = !avec_livraison; toggleLivraison()">
+            <input type="checkbox" [(ngModel)]="avec_livraison" name="avec_livraison" (click)="$event.stopPropagation()"
+              (change)="toggleLivraison()">
+            <div class="delivery-info">
+              <span class="delivery-title">Livraison à domicile</span>
+              <span class="delivery-fee">+{{ produit.livraison.frais | number:'1.0-0' }} Ar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-summary">
+          <div class="summary-row">
+            <span>Sous-total</span>
+            <span>{{ total_achat | number:'1.0-0' }} Ar</span>
+          </div>
+
+          <div *ngIf="reduction > 0" class="summary-row discount">
+            <span>Réduction</span>
+            <span class="discount-text">-{{ reduction | number:'1.0-0' }} Ar</span>
+          </div>
+
+          <div *ngIf="avec_livraison" class="summary-row">
+            <span>Livraison</span>
+            <span>+{{ frais_livraison | number:'1.0-0' }} Ar</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>{{ total_reel | number:'1.0-0' }} Ar</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- État d'erreur -->
+  <div *ngIf="!isLoading && !produit" class="glass-card empty-state">
+    <p>Impossible de charger les détails du produit.</p>
+    <button class="btn-purchase" routerLink="/achats">Retour à la liste</button>
+  </div>
+</div>
